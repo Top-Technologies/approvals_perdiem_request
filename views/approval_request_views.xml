@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_approval_request_form_perdiem" model="ir.ui.view">
+        <field name="name">approval.request.form.perdiem</field>
+        <field name="model">approval.request</field>
+        <field name="inherit_id" ref="approvals.approval_request_view_form"/>
+        <field name="arch" type="xml">
+
+            <!-- Print Button in Header -->
+            <xpath expr="//header" position="inside">
+                <button name="action_print_perdiem_form"
+                        string="Print Perdiem Form (001)"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="not is_perdiem_request"/>
+            </xpath>
+
+            <!-- Toggle in main form group -->
+            <xpath expr="//sheet//group[1]" position="inside">
+                <group>
+                    <field name="is_perdiem_request"/>
+                    <field name="request_date" invisible="not is_perdiem_request"/>
+                </group>
+            </xpath>
+
+            <!-- Perdiem Advance Request Tab -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Perdiem Advance Details" name="perdiem_details"
+                      invisible="not is_perdiem_request">
+                    <group>
+                        <group string="Request &amp; Job Information">
+                            <field name="employee_id"/>
+                            <field name="department_id"/>
+                            <field name="immediate_supervisor_id"/>
+                            <field name="work_order_no"/>
+                            <field name="customer_name"/>
+                            <field name="means_of_transport"/>
+                            <field name="destination"/>
+                        </group>
+                        <group string="Cost Breakdown">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="perdiem_food"/>
+                            <field name="perdiem_accommodation"/>
+                            <field name="perdiem_fuel"/>
+                            <field name="perdiem_others_desc" placeholder="Describe other costs..."/>
+                            <field name="perdiem_others"/>
+                            <field name="perdiem_total" class="fw-bold"/>
+                        </group>
+                    </group>
+
+                    <group string="Activities &amp; Comments">
+                        <field name="activities_to_perform" placeholder="Activities to be performed..."/>
+                        <field name="comments" placeholder="Comments if any..."/>
+                    </group>
+
+                    <group string="Tana II Manager Sign-Off">
+                        <field name="manager_approved_by"/>
+                        <field name="manager_approved_date"/>
+                    </group>
+                </page>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
